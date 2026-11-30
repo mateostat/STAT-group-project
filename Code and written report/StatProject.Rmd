@@ -3,4 +3,14 @@ title: "groupProject"
 output: html_document
 date: "2026-11-28"
 ---
-
+```{r}
+library(caret)
+library(rpart)
+library(rpart.plot)
+```
+STEP 1
+```{r}
+heart_data <- read.csv("heart.csv")
+heart_data <- unique(heart_data)
+heart_data$trget <- fctor(heart_data$target, levels = c(0, 1), labels = c("No_Disease", "Disease"))
+```
