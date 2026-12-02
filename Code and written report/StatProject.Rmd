@@ -12,7 +12,7 @@ STEP 1
 ```{r}
 heart_data <- read.csv("heart.csv")
 heart_data <- unique(heart_data)
-heart_data$trget <- fctor(heart_data$target, levels = c(0, 1), labels = c("No_Disease", "Disease"))
+heart_data$trget <- factor(heart_data$target, levels = c(0, 1), labels = c("No_Disease", "Disease"))
 ```
 Step 2
 ```{r}
