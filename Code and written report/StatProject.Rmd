@@ -47,6 +47,6 @@ cat("\nFinal Calculated Test Accuracy Rate:",round(test_accuracy*100,2),"%\n")
 ```
 Visual diagram of final tuned decision and its explanation
 ```{r}
-# It determines if "cp < 1" (not complexity parameter) to determine the first split. Then continuing on the left split, it determines if "ca >= 1" to make #the split. Then on the right of the second split, it uses "thal >= 3" to determine the last split.
+# It determines if "cp < 1" (not complexity parameter) to determine the first split. Then continuing on the left split, it determines if "ca >= 1" to make the split. Then on the right of the second split, it uses "thal >= 3" to determine the last split.
 rpart.plot(tuned_tree$finalModel)
 ```
