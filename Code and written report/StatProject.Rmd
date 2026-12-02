@@ -37,12 +37,15 @@ plot(tuned_tree, main = "Cross-Validation Accuracy vs. Complexity Parameter (CP"
 Step4
 ```{r}
 predictions<-predict(tuned_tree,newdata=test_data)
+#Compare actual classes and predicted classes
 confusion_table<-table(Actual=test_data$target,Predicted=predictions)
 print("---Test Set Confusion Matrix Table---")
 print(confusion_table)
+#Overall accuracy = Number of correct predictions / Total number of individuals
 correct_counts<-sum(diag(confusion_table))
 total_counts<-sum(confusion_table)
 test_accuracy<-correct_counts/total_counts
+#Percentage output
 cat("\nFinal Calculated Test Accuracy Rate:",round(test_accuracy*100,2),"%\n")
 ```
 Visual diagram of final tuned decision and its explanation
