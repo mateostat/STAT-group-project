@@ -28,8 +28,11 @@ test_data <- heart_data[-train_index, ]
 STEP 3
 ```{r}
 cv_settings <- trainControl(method = "cv", number = 10)
+#Using 10 fold cross validation to split the dataset into 10 parts.
 tuned_tree <- train(target~., data = train_data, method = "rpart", trControl = cv_settings, tuneLength = 10)
+#Tests 10 different CP values using the training data.
 plot(tuned_tree, main = "Cross-Validation Accuracy vs. Complexity Parameter (CP")
+#Plots a graph showing accuracy of the cross validation vs the cp value.
 ```
 Step4
 ```{r}
